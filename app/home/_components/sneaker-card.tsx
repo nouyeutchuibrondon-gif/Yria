@@ -1,19 +1,19 @@
-import { getSneakerImages } from "@/actions/sneaker-image";
-import { getBrand } from "@/actions/brands";
+// avoid per-card DB calls - the parent should pass relations
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Card, CardContent } from "@/components/ui/card";
 import { Sneaker } from "@prisma/client";
+import { SneakerWithRelations } from "@/actions/sneakers"
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { redirect } from "next/navigation";
 
 interface SneakerCardProp {
-    sneaker: Sneaker
+    sneaker: SneakerWithRelations
 }
 
-const SneakerCard : React.FC<SneakerCardProp> = async ({sneaker}) => {
-    const sneaker_images = await getSneakerImages(sneaker.id)
-    const brand = await getBrand(sneaker.brand_id)
+const SneakerCard : React.FC<SneakerCardProp> = ({sneaker}) => {
+    const sneaker_images = sneaker.sneaker_images ?? []
+    const brand = sneaker.brand
     return (
         <Card>
             <CardContent className="flex flex-col gap-5 p-1">

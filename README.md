@@ -26,7 +26,7 @@ To get started with the Yria Boutik project, follow these steps:
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/ThommysArt/Sneaker-Deals-237.git
+   git clone https://github.com/NouyuetchuiBrondon/yria-boutik.git
    ```
 
 2. Install the dependencies:
@@ -62,9 +62,9 @@ To get started with the Yria Boutik project, follow these steps:
 To access the admin panel:
 
 1. Navigate to `/admin/login`
-2. Use the following credentials:
-   - Username: `bruns`
-   - Password: `brAndOn28`
+2. Use the following default admin credentials (change them in production):
+   - Username: `nouyeutchui`
+   - Password: `brAndOn28` (recommended: change this to a secure password)
 
 The admin panel allows you to manage products and brands in the boutique.
 
@@ -80,6 +80,10 @@ The app is configured for Vercel deployment with the included `vercel.json` file
 ## Contributing
 
 Contributions are welcome! If you find any issues or have suggestions for improvement, please feel free to open an issue or submit a pull request.
+
+## Maintainer
+
+This project is maintained and developed by Nouyeutchui Brondon.
 
 ## License
 

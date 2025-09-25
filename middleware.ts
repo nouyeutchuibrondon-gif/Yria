@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
+import { verifySessionCookieValue } from './lib/auth'
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   // Check if the request is for admin routes (except login)
   if (request.nextUrl.pathname.startsWith('/admin') &&
       !request.nextUrl.pathname.startsWith('/admin/login')) {
@@ -15,16 +16,14 @@ export function middleware(request: NextRequest) {
     }
 
     try {
-      // Basic validation
-      const sessionData = Buffer.from(sessionCookie.value, 'base64').toString()
-      const [username, timestamp] = sessionData.split(':')
+      const payload = await verifySessionCookieValue(sessionCookie.value)
+      if (!payload || payload.username !== (process.env.ADMIN_USERNAME || 'nouyeutchui')) {
+        return NextResponse.redirect(new URL('/admin/login', request.url))
+      }
 
-      const sessionTime = parseInt(timestamp)
       const now = Date.now()
       const sevenDaysInMs = 7 * 24 * 60 * 60 * 1000
-
-      // Check if session is valid
-      if (username !== 'bruns' || (now - sessionTime) >= sevenDaysInMs) {
+      if (typeof payload.iat !== 'number' || (now - payload.iat) >= sevenDaysInMs) {
         return NextResponse.redirect(new URL('/admin/login', request.url))
       }
     } catch (error) {

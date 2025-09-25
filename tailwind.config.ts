@@ -68,10 +68,36 @@ const config = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        "fade-in": {
+          from: { opacity: "0", transform: "translateY(6px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        "slide-up": {
+          from: { opacity: "0", transform: "translateY(10px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        "slide-down": {
+          from: { opacity: "0", transform: "translateY(-8px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        "pop": {
+          from: { transform: "scale(.96)", opacity: "0" },
+          to: { transform: "scale(1)", opacity: "1" },
+        },
+        "float-y": {
+          '0%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-6px)' },
+          '100%': { transform: 'translateY(0)' },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "fade-in": "fade-in 300ms ease-out both",
+        "slide-up": "slide-up 320ms cubic-bezier(.2,.8,.2,1) both",
+        "slide-down": "slide-down 300ms cubic-bezier(.2,.8,.2,1) both",
+        "pop": "pop 220ms cubic-bezier(.2,.9,.3,1) both",
+        "float-y": "float-y 6s ease-in-out infinite",
       },
       fontFamily: {
         sans: ["var(--font-sans)", ...fontFamily.sans],

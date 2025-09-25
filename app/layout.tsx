@@ -1,20 +1,18 @@
 import type { Metadata } from "next";
 import "@/app/globals.css";
-import { Inter as FontSans } from "next/font/google"
 
 import { cn } from "@/lib/utils"
 import { Toaster } from "@/components/ui/toaster";
 
 import { ThemeProvider } from "@/components/theme-provider"
+import dynamic from 'next/dynamic'
+const ClerkProviderClient = dynamic(() => import('@/components/clerk/ClerkProviderClient'), { ssr: false })
 import { DARK_LOGO } from "@/constants/logos";
 
 import { EdgeStoreProvider } from "@/lib/edgestore";
 
 
-const fontSans = FontSans({
-  subsets: ["latin"],
-  variable: "--font-sans",
-});
+// Using system font stack to avoid fetching Google Fonts at runtime.
 
 export const metadata: Metadata = {
   title: "Yria Boutik",
@@ -27,24 +25,27 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
           <link rel="icon" href={DARK_LOGO} />
       </head>
       <body className={cn(
-        "min-h-screen bg-background font-sans antialiased",
-        fontSans.variable
+        "min-h-screen font-sans antialiased bg-background text-foreground"
         )}>
           <ThemeProvider
             attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
+            defaultTheme="light"
+            enableSystem={false}
+            storageKey="yria-theme"
           >
-            <EdgeStoreProvider>
-              {children}
-              <Toaster/>
-            </EdgeStoreProvider>
+            <ClerkProviderClient>
+              <EdgeStoreProvider>
+                <main className="min-h-screen">
+                  {children}
+                </main>
+                <Toaster/>
+              </EdgeStoreProvider>
+            </ClerkProviderClient>
           </ThemeProvider>
       </body>
     </html>

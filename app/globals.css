@@ -57,9 +57,38 @@
   * {
     @apply border-border;
   }
-  body {
-    @apply bg-background text-foreground;
+  html {
+    @apply bg-white text-black;
   }
+  body {
+    @apply bg-background text-foreground min-h-screen;
+    /* System font stack to avoid external font downloads */
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  }
+  /* Force light theme temporarily while we debug */
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+  }
+}
+
+/* Utility to match tailwind's font-sans when the project previously used a variable */
+.font-sans {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+/* App animation helpers */
+.page-animate {
+  @apply animate-fade-in;
+}
+.nav-animate {
+  @apply animate-slide-down;
+}
+.card-pop {
+  @apply animate-pop transition-transform duration-200 ease-out;
+}
+.float-y {
+  @apply animate-float-y;
 }
 
 

@@ -24,10 +24,13 @@ export const SneakerImageForm: React.FC<SneakerImageFormProps> = ({sneaker_image
     const { edgestore } = useEdgeStore();
 
     const addImage = () => {
-        try {
+            try {
             if (file !== undefined){
+                if (!edgestore || !edgestore.publicFiles?.upload) {
+                    throw new Error('EdgeStore not configured')
+                }
                 edgestore.publicFiles.upload({file})
-                .then(async (res) => {
+                .then(async (res: any) => {
                     await createSneakerImages(sneaker.id, res.url)
                     router.refresh()
                     toast({

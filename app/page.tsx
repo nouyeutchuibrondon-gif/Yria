@@ -11,19 +11,26 @@ import { HomeRedirectButton } from "@/components/home-redirect-button";
 
 export default function Home() {
   return (
-    <div className="flex flex-col gap-8">
-      <div>
+    <div className="flex min-h-screen flex-col bg-background">
+      <div className="fixed top-0 w-full z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <NavBar mode="default"/>
       </div>
-      <div className="my-20 px-4 lg:px-20">
+      <div className="flex-1 pt-20 px-4 lg:px-20">
         <section>
-          <div className="relative">
-            <AspectRatio ratio={16/9}><Image src={IMAGE_1} alt="Image 1" className="rounded-lg object-cover" fill/></AspectRatio>
+          <div className="relative w-full h-[60vh] rounded-lg overflow-hidden">
+            <Image 
+              src={IMAGE_1} 
+              alt="Image 1" 
+              className="object-cover" 
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 70vw"
+            />
             {/* Overlay */}
-            <div className="absolute inset-0 opacity-50"></div>
-            <div className="absolute inset-0 flex flex-col justify-center items-center text-white text-center p-2 pr-28 lg:p-10 lg:pr-96">
-              <h1 className="text-xl lg:text-5xl font-bold">Step into Style, Step into Greatness!</h1>
-              <p className="text-sm lg:text-xl">Discover Premium Fashion at Yria Boutik: Where Every Step is a Statement!</p>
+            <div className="absolute inset-0 bg-black/30"></div>
+            <div className="absolute inset-0 flex flex-col justify-center items-center text-white text-center p-4 lg:p-10">
+              <h1 className="text-xl lg:text-5xl font-bold drop-shadow-lg">Step into Style, Step into Greatness!</h1>
+              <p className="text-sm lg:text-xl mt-4 drop-shadow">Discover Premium Fashion at Yria Boutik: Where Every Step is a Statement!</p>
             </div>
           </div>
         </section>

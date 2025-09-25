@@ -1,17 +1,17 @@
 import { NextRequest, NextResponse } from "next/server"
 import { cookies } from "next/headers"
+import { createSessionCookieValue } from "../../../../lib/auth"
 
-const ADMIN_USERNAME = "bruns"
-const ADMIN_PASSWORD = "brAndOn28"
+const ADMIN_USERNAME = process.env.ADMIN_USERNAME || "nouyeutchui"
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "brAndOn28"
 
 export async function POST(request: NextRequest) {
     try {
         const { username, password } = await request.json()
 
         if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
-            // Create a simple session token
-            const sessionToken = Buffer.from(`${username}:${Date.now()}`).toString('base64')
-            
+            const sessionToken = await createSessionCookieValue(username)
+
             // Set cookie
             cookies().set('admin-session', sessionToken, {
                 httpOnly: true,

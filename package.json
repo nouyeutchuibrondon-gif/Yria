@@ -1,7 +1,13 @@
 {
+  "$schema": "./.vscode/schemas/package.json.json",
   "name": "yria-boutik",
   "version": "0.1.0",
   "private": true,
+  "author": "Nouyeutchui Brondon",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NouyuetchuiBrondon/yria-boutik.git"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -9,6 +15,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@clerk/nextjs": "^6.32.0",
     "@edgestore/react": "^0.1.6",
     "@edgestore/server": "^0.1.6",
     "@emailjs/browser": "^4.3.3",
@@ -41,7 +48,7 @@
     "embla-carousel-react": "^8.0.0",
     "fs": "^0.0.1-security",
     "lucide-react": "^0.359.0",
-    "next": "14.1.3",
+    "next": "^14.2.25",
     "next-themes": "^0.3.0",
     "prisma": "^5.11.0",
     "react": "^18",

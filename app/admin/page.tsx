@@ -25,6 +25,8 @@ import { getSneakers } from "@/actions/sneakers"
 
 import { sneakers_table_columns, brands_table_columns } from "@/app/admin/_components/column-def"
 
+export const dynamic = 'force-dynamic'
+
 export default async function Page() {
     // Check authentication
     requireAuth()

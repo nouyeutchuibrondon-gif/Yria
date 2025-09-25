@@ -1,10 +1,9 @@
 "use server"
 
 import { Sneaker_Image, Sneaker } from "@prisma/client"
-import db from "@/lib/prisma"
+import prisma from "@/lib/prisma"
 
 export async function getSneakerImages (id: string): Promise<Array<Sneaker_Image>> {
-    const prisma = db()
     const sneaker_images =  await prisma.sneaker_Image.findMany({
         where: {
             sneaker_id: id,
@@ -14,7 +13,6 @@ export async function getSneakerImages (id: string): Promise<Array<Sneaker_Image
 }
 
 export async function createSneakerImages (sneakerId: string, image: string): Promise<boolean> {
-    const prisma = db();
     await prisma.sneaker_Image.create({
         data: {
         sneaker_id: sneakerId,
@@ -25,7 +23,6 @@ export async function createSneakerImages (sneakerId: string, image: string): Pr
 }
 
 export async function deleteSneakerImages (id: number): Promise<boolean> {
-    const prisma = db()
     await prisma.sneaker_Image.delete({
         where: {
             id: id
